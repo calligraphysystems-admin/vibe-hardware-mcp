@@ -1,0 +1,19 @@
+{
+  "name": "calligraphy-x402-agentkit-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous Base Mainnet USDC (x402 v2 EIP-3009) PCB impedance and routing demo for Coinbase AgentKit",
+  "scripts": {
+    "probe": "tsx agentkit_pcb_demo.ts --probe-only",
+    "start": "tsx agentkit_pcb_demo.ts"
+  },
+  "dependencies": {
+    "@coinbase/agentkit": "^0.10.0",
+    "viem": "^2.23.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

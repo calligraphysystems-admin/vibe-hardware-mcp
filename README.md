@@ -105,6 +105,18 @@ grok mcp add --transport http calligraphy-eda https://calligraphyeda.com/api/v1/
 
 ---
 
+## Autonomous Base `USDC` Payments (`x402` v2 + Coinbase AgentKit)
+
+Machine agents can verify stackup impedance and dispatch `2L` breakout routes autonomously with **zero API keys** over HTTP `402` (`x402` v2 gasless EIP-3009 on Base Mainnet `eip155:8453`):
+
+- **`$0.50 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/impedance` (2D coated-copper cross-section impedance & fab-corner screen)
+- **`$29.00 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/route?tier=agent_micro` (`2L` through-via routing up to `60` pads, `0` opens / `0` native KiCad DRC)
+- **`$1.00 USDC` Human First-Board Trial (`PROTOTYPE1`)** or **`$0` `OPENHW` Open-Hardware Grant** — *"Stump the Router"*: open a GitHub issue with an unrouted `2L–4L` open-hardware KiCad board that stalled Freerouting or your coding agent, and we will return a `0`-open / `0` native KiCad DRC copper proof + report.
+
+See [`examples/coinbase-agentkit-demo/`](./examples/coinbase-agentkit-demo/README.md) for turnkey **Coinbase AgentKit (`x402ActionProvider`)** and standalone Python `EIP-3009` examples.
+
+---
+
 ## License
 
 MIT License — Copyright (c) 2026 **Calligraphy Systems LLC** ([https://calligraphyeda.com](https://calligraphyeda.com)).
