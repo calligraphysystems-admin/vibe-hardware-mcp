@@ -91,6 +91,20 @@ grok mcp add --transport http calligraphy-eda https://calligraphyeda.com/api/v1/
 
 ---
 
+## Verified KiCad 9 Post-Zone-Fill Proof (`0` Unconnected • `0` Copper DRC • `0` SMD Via-in-Pad)
+
+Every example below is routed in crisp `45°` octilinear copper and verified **after** a fresh `ZONE_FILLER` pass with native KiCad 9 DRC (`0` unconnected items, `0` copper DRC violations, `0` SMD via-in-pad, `0` copper blobs):
+
+| 4-Layer Split Analog/Digital Ground & Power Planes (`471` Pads, `83×57 mm`) | 4-Layer 24-Pin QFN Escape & Unbroken `In1.Cu` GND / `In2.Cu` `+3V3` Planes |
+| :---: | :---: |
+| ![4-Layer 471-Pad Split-Plane DSP Copper Grid](assets/dec10_dsp_4l_471pad_split_planes_0drc.png) | ![4-Layer QFN Unbroken Solid Planes Copper Grid](assets/dec10_qfn_4l_unbroken_planes_0drc.png) |
+
+| 2-Layer Open-Hardware Rover Controller (`110` Pads, `0` DRC, `0` Via-in-Pad) | 2-Layer Poured-GND IoT Desk Clock (`151` Pads, `0` DRC, `0` Via-in-Pad) |
+| :---: | :---: |
+| ![2-Layer Mars Rover Controller 3D Hero](assets/dec10_mars_rover_2l_3d_hero.png) | ![2-Layer Desk Clock Controller 3D Hero](assets/dec10_desk_clock_2l_3d_hero.png) |
+
+---
+
 ## Visual Proof: `55 / 55` Verified Open-Source Benchmark Sweep (`20 / 20` `PCBench Tier T` + `13 / 13` `Tier D` + `22 / 22` Multi-ECAD at `100.0%` Completion & `0` Native KiCad 9 DRC)
 
 ![20/20 PCBench Tier T & 55/55 Total 0-DRC Benchmark Sweep](assets/tier_t_20_of_20_0drc_sweep_card.png)
