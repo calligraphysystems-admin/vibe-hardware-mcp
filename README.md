@@ -3,7 +3,7 @@
 [![mcptry](https://mcptry.com/badge/io.github.calligraphysystems/vibe-hardware-mcp)](https://mcptry.com/servers/io.github.calligraphysystems/vibe-hardware-mcp)
 [![calligraphysystems-admin/vibe-hardware-mcp MCP server](https://glama.ai/mcp/servers/calligraphysystems-admin/vibe-hardware-mcp/badges/score.svg)](https://glama.ai/mcp/servers/calligraphysystems-admin/vibe-hardware-mcp)
 
-> **A zero-dependency Python 3 Model Context Protocol (`MCP`) server (`calligraphy_mcp_stdio.py`) for local KiCad `.kicad_pcb` & Specctra `.dsn` parsing, PCB transmission-line impedance & IPC-2152 current calculation, local Design-for-Manufacturing (DFM) rule auditing, and multi-layer PCB trace routing.**
+> **Deterministic 0-DRC Copper Co-Processor & Model Context Protocol (`MCP`) Server for `GPT-6.3 Astra`, `Claude Code`, `Cursor`, `Backplane`, and `KiCad 8/9/10`.** Keep frontier LLMs on schematic capture, BOM selection, and placement — offload copper routing to Calligraphy MCP (`https://calligraphyeda.com/mcp`) / `x402` Base USDC (`$3` 2L / `$9` 4L / `$29` Dense 4L / `$0 OPENHW`) instead of burning `$10–$150+` and hours of LLM tokens pushing traces.
 
 ---
 
@@ -20,8 +20,17 @@ This repository contains the complete, zero-dependency Python 3 MCP server imple
 | **`audit_pcb_dfm_rules`** | **Local Python** | Audits `.kicad_pcb` and `.dsn` trace widths, clearances, via drill diameters, and annular rings locally against `standard_2l`, `standard_4l`, and `fine_hdi` fabrication limits (JLCPCB / PCBWay). |
 | **`calligraphy_list_gallery_boards`** | **Local Python** | Returns the built-in catalog of 13 verified open-source reference PCBs (`100.0%` routed completion, `0` native KiCad copper DRC violations). |
 
-### 2. Optional Cloud Co-Processor Tools (Multi-Layer 3D PCB Routing Offload)
-For dense multi-layer boards that require full 3D trace routing, `G1` circular arc smoothing, teardrop pad reinforcement, and turnkey Gerber/Excellon/IPC-D-356 `.ZIP` generation, the server also exposes optional co-processor tools (`calligraphy_preflight_audit`, `calligraphy_compile_board`, `calligraphy_get_job_status`, `calligraphy_download_fab_bundle`, `calligraphy_route_pcb`).
+### 2. Deterministic Physical Co-Processor Tools (`KiCad 8/9/10`, Altium `.PcbDoc`, Specctra `.dsn`, IPC-2581)
+Let your coding agent design schematics and placement, then invoke Calligraphy (`https://calligraphyeda.com/mcp` or `calligraphy_mcp_stdio.py`) for native `45°` octilinear routing, post-zone-fill KiCad DRC closure (`0` opens / `0` copper errors / `0` SMD via-in-pad), 3D nodal IR-drop (`G·V = I`), and turnkey JLCPCB/PCBWay Gerber `.ZIP` output (`calligraphy_preflight_audit`, `calligraphy_compile_board`, `calligraphy_get_job_status`, `calligraphy_download_fab_bundle`, `calligraphy_route_pcb`).
+
+| Tier | Scope | Price | Rail |
+| :--- | :--- | :---: | :--- |
+| **`OPENHW`** | Public OSS `2L <= 250` pads | **`$0`** | Zero wallet |
+| **Impedance Screen** | 2D coated-copper cross-section (`/api/v1/x402/impedance`) | **`$0.50`** | Base USDC / `x402` |
+| **`route_2l_micro`** | `2L <= 250` pads → `0` opens / `0` KiCad DRC | **`$3.00`** | Base USDC / `x402` |
+| **`route_4l_micro`** | `4L <= 300` pads or Dense `2L <= 600` pads | **`$9.00`** | Base USDC / `x402` |
+| **`route_4l_dense`** | `4L 301–600` pads + 3D Nodal IR-Drop | **`$29.00`** | Base USDC / `x402` |
+| **`turnkey_2l` / `turnkey_4l`** | Routed CAD + Gerbers/BOM/CPL + 30-Day ECO | **`$49 / $149`** | Base USDC / Studio |
 
 ---
 
@@ -124,8 +133,10 @@ Every example below is routed in crisp `45°` octilinear copper and verified **a
 Machine agents can verify stackup impedance and dispatch `2L` breakout routes autonomously with **zero API keys** over HTTP `402` (`x402` v2 gasless EIP-3009 on Base Mainnet `eip155:8453`):
 
 - **`$0.50 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/impedance` (2D coated-copper cross-section impedance & fab-corner screen)
-- **`$29.00 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/route?tier=agent_micro` (`2L` through-via routing up to `60` pads, `0` opens / `0` native KiCad DRC)
-- **`$1.00 USDC` Human First-Board Trial (`PROTOTYPE1`)** or **`$0` `OPENHW` Open-Hardware Grant** — *"Stump the Router"*: open a GitHub issue with an unrouted `2L–4L` open-hardware KiCad board that stalled Freerouting or your coding agent, and we will return a `0`-open / `0` native KiCad DRC copper proof + report.
+- **`$3.00 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_2l_micro` (`2L` through-via routing `<= 250` pads, `0` opens / `0` native KiCad DRC)
+- **`$9.00 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_4l_micro` (`4L <= 300` pads or dense `2L <= 600` pads, unbroken planes, `0` opens / `0` DRC)
+- **`$29.00 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_4l_dense` (Dense `4L 301–600` pads + 3D Nodal IR-Drop sign-off)
+- **`$0` `OPENHW` Open-Hardware Grant (`<= 250` pads, zero wallet)** — *"Stump the Router"*: open a GitHub issue with a placed `2L–4L` open-hardware KiCad board that stalled Freerouting or your coding agent, and we will return a `0`-open / `0` native KiCad DRC copper proof.
 
 See [`examples/coinbase-agentkit-demo/`](./examples/coinbase-agentkit-demo/README.md) for turnkey **Coinbase AgentKit (`x402ActionProvider`)** and standalone Python `EIP-3009` examples.
 
