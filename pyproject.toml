@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vibe-hardware-mcp"
-version = "1.2.1"
+version = "1.4.0"
 description = "Autonomous 0-DRC PCB Routing Foundry & Model Context Protocol (MCP) Server for KiCad, Robotics, IoT, ESP32, STM32 & Embedded Hardware (https://calligraphyeda.com)"
 readme = "README.md"
 license = {text = "MIT"}
