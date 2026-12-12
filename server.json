@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.calligraphysystems/vibe-hardware-mcp",
-  "title": "Autonomous 0-DRC PCB Routing Foundry & Hardware MCP Server",
-  "description": "Autonomous 0-DRC PCB Routing, RF/DFM Pre-Flight & KiCad MCP Server (calligraphyeda.com).",
-  "version": "1.3.0",
+  "title": "Calligraphy EDA \u2014 Deterministic 0-DRC Copper Co-Processor MCP Server",
+  "description": "Deterministic 0-DRC PCB Routing Co-Processor ($3 2L / $9 4L / $0 OPENHW) & KiCad 8/9/10 MCP Server for Astra, Claude & Cursor (calligraphyeda.com).",
+  "version": "1.4.0",
   "websiteUrl": "https://calligraphyeda.com",
   "repository": {
     "url": "https://github.com/calligraphysystems/vibe-hardware-mcp",
@@ -112,7 +112,7 @@
     {
       "name": "calligraphy_compile_board",
       "title": "Compile & Route PCB in Cloud Enclave",
-      "description": "Submit a PCB layout or hardware archive for autonomous multi-layer 3D routing, curvilinear G1 arc & teardrop reinforcement, and 350-DPI visual proof verification.",
+      "description": "Submit a PCB layout or hardware archive for autonomous multi-layer 3D routing, 45-degree octilinear copper & teardrop reinforcement, and 350-DPI visual proof verification.",
       "annotations": {
         "title": "Compile & Route PCB in Cloud Enclave",
         "readOnlyHint": false,
