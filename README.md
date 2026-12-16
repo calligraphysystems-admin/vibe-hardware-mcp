@@ -1,5 +1,7 @@
 # Vibe-Coding Hardware MCP Server (`vibe-hardware-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-calligraphysystems-admin-vibe-hardware-mcp-e6c4ed3b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-calligraphysystems-admin-vibe-hardware-mcp-e6c4ed3b)
+
 [![mcptry](https://mcptry.com/badge/io.github.calligraphysystems/vibe-hardware-mcp)](https://mcptry.com/servers/io.github.calligraphysystems/vibe-hardware-mcp)
 [![calligraphysystems-admin/vibe-hardware-mcp MCP server](https://glama.ai/mcp/servers/calligraphysystems-admin/vibe-hardware-mcp/badges/score.svg)](https://glama.ai/mcp/servers/calligraphysystems-admin/vibe-hardware-mcp)
 
