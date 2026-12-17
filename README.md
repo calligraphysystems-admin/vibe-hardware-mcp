@@ -5,7 +5,16 @@
 [![mcptry](https://mcptry.com/badge/io.github.calligraphysystems/vibe-hardware-mcp)](https://mcptry.com/servers/io.github.calligraphysystems/vibe-hardware-mcp)
 [![calligraphysystems-admin/vibe-hardware-mcp MCP server](https://glama.ai/mcp/servers/calligraphysystems-admin/vibe-hardware-mcp/badges/score.svg)](https://glama.ai/mcp/servers/calligraphysystems-admin/vibe-hardware-mcp)
 
-> **Deterministic 0-DRC Copper Co-Processor & Model Context Protocol (`MCP`) Server for `GPT-6.3 Astra`, `Claude Code`, `Cursor`, `Backplane`, and `KiCad 8/9/10`.** Keep frontier LLMs on schematic capture, BOM selection, and placement — offload copper routing to Calligraphy MCP (`https://calligraphyeda.com/mcp`) / `x402` Base USDC (`$3` 2L / `$9` 4L / `$29` Dense 4L / `$0 OPENHW`) instead of burning `$10–$150+` and hours of LLM tokens pushing traces.
+> **0-DRC KiCad 8/9/10 Routing & Local DFM MCP Server for `Claude Code`, `Cursor`, `OpenAI Codex`, and `Antigravity`.** Keep coding agents on schematic capture, BOM selection, and placement - offload KiCad 8/9/10 copper routing to Calligraphy MCP (`https://calligraphyeda.com/api/v1/mcp`) with **`$0 OPENHW`** (`2L <= 250` pads), **Stripe Credit Card / Apple Pay**, or **`x402` Base USDC** (`$0` charged unless `0` opens and `0` native KiCad copper DRC).
+
+---
+
+## Try Your First Board in Seconds (`$0 OPENHW` or Live Sample)
+
+- **KiCad GUI Users (No Coding Required):** Install our native KiCad 8/9/10 Action Plugin via **[calligraphyeda.com/kicad-plugin](https://calligraphyeda.com/kicad-plugin)** (or PCM `repository.json`) with built-in `File -> Revert` backups.
+- **Instant Browser Preview (`$0` Upfront):** Drop any `.kicad_pcb` or project `.zip` (preserving custom `.kicad_pro` / `.kicad_dru` rules verbatim, or auto-binding `jlcpcb_4l_fine` / `jlcpcb_2l_std` via `fab_rule_profile`) on **[https://calligraphyeda.com](https://calligraphyeda.com)** and inspect `350-DPI` routed copper before paying.
+- **Zero-Risk Checkout:** Free **`OPENHW`** tier (`$0.00` for `2L <= 250` pads), or pay only upon verified `0` opens and `0` native KiCad copper DRC errors via **Stripe Credit Card / Corporate P-Card / Apple Pay** or **Base USDC (`x402`)** (`$0` charged otherwise).
+- **Current Honest Scope:** `2L` through-via boards (`<= 600` pads) and validated `4L` split-plane / QFN designs (`<= 600` pads); discrete chip-down RF front-ends should be pre-routed and locked in KiCad first.
 
 ---
 
@@ -22,17 +31,17 @@ This repository contains the complete, zero-dependency Python 3 MCP server imple
 | **`audit_pcb_dfm_rules`** | **Local Python** | Audits `.kicad_pcb` and `.dsn` trace widths, clearances, via drill diameters, and annular rings locally against `standard_2l`, `standard_4l`, and `fine_hdi` fabrication limits (JLCPCB / PCBWay). |
 | **`calligraphy_list_gallery_boards`** | **Local Python** | Returns the built-in catalog of 13 verified open-source reference PCBs (`100.0%` routed completion, `0` native KiCad copper DRC violations). |
 
-### 2. Deterministic Physical Co-Processor Tools (`KiCad 8/9/10`, Altium `.PcbDoc`, Specctra `.dsn`, IPC-2581)
-Let your coding agent design schematics and placement, then invoke Calligraphy (`https://calligraphyeda.com/mcp` or `calligraphy_mcp_stdio.py`) for native `45°` octilinear routing, post-zone-fill KiCad DRC closure (`0` opens / `0` copper errors / `0` SMD via-in-pad), 3D nodal IR-drop (`G·V = I`), and turnkey JLCPCB/PCBWay Gerber `.ZIP` output (`calligraphy_preflight_audit`, `calligraphy_compile_board`, `calligraphy_get_job_status`, `calligraphy_download_fab_bundle`, `calligraphy_route_pcb`).
+### 2. KiCad 8/9/10 `0`-DRC Routing & Turnkey Bundle Tools (`KiCad 8/9/10`)
+Let your coding agent handle schematics and placement, then invoke Calligraphy (`https://calligraphyeda.com/api/v1/mcp` or `calligraphy_mcp_stdio.py`) for clean `45-degree` octilinear routing, verbatim `.kicad_pro` / `.kicad_dru` rule binding (or `fab_rule_profile`: `jlcpcb_4l_fine` / `jlcpcb_2l_std`), post-zone-fill KiCad DRC closure (`0` opens / `0` copper errors / `0` SMD via-in-pad), and turnkey JLCPCB/PCBWay Gerber `.ZIP` output (`calligraphy_preflight_audit`, `calligraphy_compile_board`, `calligraphy_get_job_status`, `calligraphy_download_fab_bundle`, `calligraphy_route_pcb`).
 
-| Tier | Scope | Price | Rail |
+| Tier | Scope | Price | Payment Rail |
 | :--- | :--- | :---: | :--- |
-| **`OPENHW`** | Public OSS `2L <= 250` pads | **`$0`** | Zero wallet |
+| **`OPENHW`** | Open-source `2L <= 250` pads | **`$0`** | Zero wallet / No card |
 | **Impedance Screen** | 2D coated-copper cross-section (`/api/v1/x402/impedance`) | **`$0.50`** | Base USDC / `x402` |
-| **`route_2l_micro`** | `2L <= 250` pads → `0` opens / `0` KiCad DRC | **`$3.00`** | Base USDC / `x402` |
-| **`route_4l_micro`** | `4L <= 300` pads or Dense `2L <= 600` pads | **`$9.00`** | Base USDC / `x402` |
-| **`route_4l_dense`** | `4L 301–600` pads + 3D Nodal IR-Drop | **`$29.00`** | Base USDC / `x402` |
-| **`turnkey_2l` / `turnkey_4l`** | Routed CAD + Gerbers/BOM/CPL + 30-Day ECO | **`$49 / $149`** | Base USDC / Studio |
+| **`route_2l_micro`** | `2L <= 250` pads -> `0` opens / `0` KiCad DRC | **`$3.00`** | Stripe Card / Apple Pay / Base USDC |
+| **`route_4l_micro`** | Validated `4L <= 300` pads or Dense `2L <= 600` pads | **`$9.00`** | Stripe Card / Apple Pay / Base USDC |
+| **`route_4l_dense`** | Validated `4L 301-600` pads + 3D Nodal IR-Drop | **`$29.00`** | Stripe Card / Apple Pay / Base USDC |
+| **`turnkey_2l` / `turnkey_4l`** | Routed CAD + Gerbers/BOM/CPL + 30-Day ECO | **`$49 / $149`** | Stripe Card / Apple Pay / Base USDC |
 
 ---
 
@@ -98,13 +107,13 @@ codex mcp add calligraphy-eda --url https://calligraphyeda.com/api/v1/mcp
 ```bash
 grok mcp add --transport http calligraphy-eda https://calligraphyeda.com/api/v1/mcp
 ```
-*(Or in **Grok Bot / `grok.com/connectors`**: click **New Connector** → **Custom** → paste `https://calligraphyeda.com/api/v1/mcp`.)*
+*(Or in **Grok Bot / `grok.com/connectors`**: click **New Connector** -> **Custom** -> paste `https://calligraphyeda.com/api/v1/mcp`.)*
 
 ---
 
-## Verified KiCad 9 Post-Zone-Fill Proof (`0` Unconnected • `0` Copper DRC • `0` SMD Via-in-Pad)
+## Verified KiCad 9 Post-Zone-Fill Proof (`0` Unconnected | `0` Copper DRC | `0` SMD Via-in-Pad)
 
-Every example below is routed in crisp `45°` octilinear copper and verified **after** a fresh `ZONE_FILLER` pass with native KiCad 9 DRC (`0` unconnected items, `0` copper DRC violations, `0` SMD via-in-pad, `0` copper blobs):
+Every example below is routed in crisp `45-degree` octilinear copper and verified **after** pressing `B` (fresh zone refill) with native KiCad 9 DRC (`0` unconnected items, `0` copper DRC violations, `0` SMD via-in-pad, `0` copper blobs):
 
 | 4-Layer Split Analog/Digital Ground & Power Planes (`471` Pads, `83×57 mm`) | 4-Layer 24-Pin QFN Escape & Unbroken `In1.Cu` GND / `In2.Cu` `+3V3` Planes |
 | :---: | :---: |
@@ -130,15 +139,14 @@ Every example below is routed in crisp `45°` octilinear copper and verified **a
 
 ---
 
-## Autonomous Base `USDC` Payments (`x402` v2 + Coinbase AgentKit)
+## Payment & Autonomous Agent Support (`Stripe` + `OPENHW` + Base `USDC` `x402`)
 
-Machine agents can verify stackup impedance and dispatch `2L` breakout routes autonomously with **zero API keys** over HTTP `402` (`x402` v2 gasless EIP-3009 on Base Mainnet `eip155:8453`):
-
-- **`$0.50 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/impedance` (2D coated-copper cross-section impedance & fab-corner screen)
-- **`$3.00 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_2l_micro` (`2L` through-via routing `<= 250` pads, `0` opens / `0` native KiCad DRC)
-- **`$9.00 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_4l_micro` (`4L <= 300` pads or dense `2L <= 600` pads, unbroken planes, `0` opens / `0` DRC)
-- **`$29.00 USDC`** — `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_4l_dense` (Dense `4L 301–600` pads + 3D Nodal IR-Drop sign-off)
-- **`$0` `OPENHW` Open-Hardware Grant (`<= 250` pads, zero wallet)** — *"Stump the Router"*: open a GitHub issue with a placed `2L–4L` open-hardware KiCad board that stalled Freerouting or your coding agent, and we will return a `0`-open / `0` native KiCad DRC copper proof.
+- **Humans (`Stripe Card / Apple Pay` or `$0 OPENHW`):** Route qualifying `2L <= 250p` open-hardware boards for **`$0`** using code **`OPENHW`** at **[https://calligraphyeda.com](https://calligraphyeda.com)**, or pay only upon verified `0/0` post-zone-fill DRC (`$0` charged if a board does not close cleanly).
+- **Machine Agents (`x402` v2 gasless EIP-3009 on Base Mainnet `eip155:8453`):**
+  - **`$0.50 USDC`** - `POST https://calligraphyeda.com/api/v1/x402/impedance` (2D coated-copper cross-section impedance & fab-corner screen)
+  - **`$3.00 USDC`** - `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_2l_micro` (`2L` through-via routing `<= 250` pads, `0` opens / `0` native KiCad DRC)
+  - **`$9.00 USDC`** - `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_4l_micro` (Validated `4L <= 300` pads or dense `2L <= 600` pads, unbroken planes, `0` opens / `0` DRC)
+  - **`$29.00 USDC`** - `POST https://calligraphyeda.com/api/v1/x402/route?tier=route_4l_dense` (Validated `4L 301-600` pads + 3D Nodal IR-Drop sign-off)
 
 See [`examples/coinbase-agentkit-demo/`](./examples/coinbase-agentkit-demo/README.md) for turnkey **Coinbase AgentKit (`x402ActionProvider`)** and standalone Python `EIP-3009` examples.
 
@@ -146,4 +154,4 @@ See [`examples/coinbase-agentkit-demo/`](./examples/coinbase-agentkit-demo/READM
 
 ## License
 
-MIT License — Copyright (c) 2026 **Calligraphy Systems LLC** ([https://calligraphyeda.com](https://calligraphyeda.com)).
+MIT License - Copyright (c) 2026 **Calligraphy Systems LLC** ([https://calligraphyeda.com](https://calligraphyeda.com)).
