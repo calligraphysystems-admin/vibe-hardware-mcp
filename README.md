@@ -111,6 +111,21 @@ grok mcp add --transport http calligraphy-eda https://calligraphyeda.com/api/v1/
 
 ---
 
+## Don't Trust Screenshots: Download & Verify Real Routed KiCad Boards
+
+Download any of these clean `45-degree` octilinear KiCad proof bundles (`.kicad_pcb` + companion `.kicad_pro`), press **`B`** to refill all copper zones in KiCad 8/9/10, or run `kicad-cli pcb drc --severity-all` via `verify_drc_zero.py`:
+
+| Proof Bundle | Spec | Download |
+| :--- | :--- | :--- |
+| **`trouting_2l_poured`** | `2L`, `135` pads, `1` zone (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/trouting_2l_poured.zip) |
+| **`mars_rover_2l_poured`** | `2L`, `110` pads, `1` zone (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/mars_rover_2l_poured.zip) |
+| **`4l_split_plane_471pad`** | `4L`, `471` pads, `5` zones (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/4l_split_plane_471pad.zip) |
+| **`cc3200_quad_4l_allpour`** | `4L`, `381` pads, `4` zones (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/cc3200_quad_4l_allpour.zip) |
+
+Browse all 6 downloadable bundles and run `python3 verify_drc_zero.py --all` in **[open-pcb-routing-benchmark/verified_proofs](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/tree/main/verified_proofs)**.
+
+---
+
 ## Verified KiCad 9 Post-Zone-Fill Proof (`0` Unconnected | `0` Copper DRC | `0` SMD Via-in-Pad)
 
 Every example below is routed in crisp `45-degree` octilinear copper and verified **after** pressing `B` (fresh zone refill) with native KiCad 9 DRC (`0` unconnected items, `0` copper DRC violations, `0` SMD via-in-pad, `0` copper blobs):
