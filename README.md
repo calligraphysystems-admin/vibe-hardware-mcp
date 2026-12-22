@@ -9,12 +9,32 @@
 
 ---
 
-## Try Your First Board in Seconds (`$0 OPENHW` or Live Sample)
+## Run Your First `$0 OPENHW` Board Directly From Your Coding Agent
 
-- **KiCad GUI Users (No Coding Required):** Install our native KiCad 8/9/10 Action Plugin via **[calligraphyeda.com/kicad-plugin](https://calligraphyeda.com/kicad-plugin)** (or PCM `repository.json`) with built-in `File -> Revert` backups.
-- **Instant Browser Preview (`$0` Upfront):** Drop any `.kicad_pcb` or project `.zip` (preserving custom `.kicad_pro` / `.kicad_dru` rules verbatim, or auto-binding `jlcpcb_4l_fine` / `jlcpcb_2l_std` via `fab_rule_profile`) on **[https://calligraphyeda.com](https://calligraphyeda.com)** and inspect `350-DPI` routed copper before paying.
-- **Zero-Risk Checkout:** Free **`OPENHW`** tier (`$0.00` for `2L <= 250` pads), or pay only upon verified `0` opens and `0` native KiCad copper DRC errors via **Stripe Credit Card / Corporate P-Card / Apple Pay** or **Base USDC (`x402`)** (`$0` charged otherwise).
-- **Current Honest Scope:** `2L` through-via boards (`<= 600` pads) and validated `4L` split-plane / QFN designs (`<= 600` pads); discrete chip-down RF front-ends should be pre-routed and locked in KiCad first.
+1. **Add the remote MCP endpoint (zero install):**
+   ```bash
+   claude mcp add --transport http calligraphy-eda https://calligraphyeda.com/api/v1/mcp
+   ```
+   *(Cursor, Codex, Antigravity, and Grok setup snippets are in Quick Start below.)*
+2. **Paste this prompt while your placed KiCad project is open:**
+   ```text
+   Run calligraphy_preflight_audit on my placed .kicad_pcb (with its companion .kicad_pro).
+   If eligible for OPENHW (open-source 2L <= 250 pads), run calligraphy_route_pcb with
+   promo_code="OPENHW" and confirm 0 unconnected items and 0 native KiCad copper DRC
+   errors after pressing B (fresh zone refill).
+   ```
+
+### Plain-English Trust & Guarantee
+- **Preserves your exact rules:** Companion `.kicad_pro` and `.kicad_dru` files bind verbatim (or select `jlcpcb_4l_fine` / `jlcpcb_2l_std` / `kicad_default`) and return inside the delivery bundle (`routed.kicad_pro` beside `routed.kicad_pcb`).
+- **Verified `0/0` after pressing `B`:** Clean `45-degree` octilinear copper checked with native `kicad-cli pcb drc --severity-all` after a fresh zone refill.
+- **`$0` charged if it does not close:** If a board fails to reach `0` opens and `0` copper DRC errors, you pay `$0`.
+- **Safe rollback & IP privacy:** Private designs are purged after delivery (your IP stays untouched). Prefer a KiCad GUI workflow with `File -> Revert` backups? Install **[calligraphy-kicad-plugin](https://github.com/calligraphysystems/calligraphy-kicad-plugin)**.
+
+### Current Honest Scope & Limits
+- **Supported today:** KiCad `8/9/10`, `2L` and `4L` through-via boards (`<= 600` pads), clean `45-degree` octilinear copper.
+- **Verified real-world benchmark rates:** `5/6` on real-world 4L `Easyduino` boards, `19/20` (`20/20` baseline) on `PCBench Tier T`, and `3/15` on extreme `Tier D` torture fixtures.
+- **Pre-route & lock sensitive copper:** Pre-route and lock discrete chip-down RF front-ends and high-voltage creepage nets in KiCad before running.
+- **Browser preview (no agent needed):** Drop a `.kicad_pcb` or project `.zip` at **[https://calligraphyeda.com](https://calligraphyeda.com)** to inspect routed copper before paying via Stripe Card / Apple Pay / Corporate P-Card or Base USDC (`x402`).
 
 ---
 
@@ -111,18 +131,18 @@ grok mcp add --transport http calligraphy-eda https://calligraphyeda.com/api/v1/
 
 ---
 
-## Don't Trust Screenshots: Download & Verify Real Routed KiCad Boards
+## Don't Trust Screenshots: Download & Verify 12 Real Routed KiCad Boards
 
-Download any of these clean `45-degree` octilinear KiCad proof bundles (`.kicad_pcb` + companion `.kicad_pro`), press **`B`** to refill all copper zones in KiCad 8/9/10, or run `kicad-cli pcb drc --severity-all` via `verify_drc_zero.py`:
+Download any of our **12 verified 4-Gate proof bundles** (`6` 4-layer + `6` 2-layer, `.kicad_pcb` + exact `.kicad_pro`, clean `45-degree` octilinear copper), press **`B`** to refill all copper zones in KiCad 8/9/10, and run `kicad-cli pcb drc --severity-all` yourself (`0` opens, `0` copper DRC errors):
 
 | Proof Bundle | Spec | Download |
 | :--- | :--- | :--- |
-| **`trouting_2l_poured`** | `2L`, `135` pads, `1` zone (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/trouting_2l_poured.zip) |
-| **`mars_rover_2l_poured`** | `2L`, `110` pads, `1` zone (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/mars_rover_2l_poured.zip) |
+| **`pocketbone_4l_sbc`** | `4L`, `611` pads (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/pocketbone_4l_sbc.zip) |
 | **`4l_split_plane_471pad`** | `4L`, `471` pads, `5` zones (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/4l_split_plane_471pad.zip) |
-| **`cc3200_quad_4l_allpour`** | `4L`, `381` pads, `4` zones (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/cc3200_quad_4l_allpour.zip) |
+| **`easyduino_atmega_4l`** | `4L`, `186` pads, `9` zones (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/easyduino_atmega_4l.zip) |
+| **`trouting_2l_poured`** | `2L`, `135` pads, `1` zone (`0` opens / `0` Cu DRC) | [Download `.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/trouting_2l_poured.zip) |
 
-Browse all 6 downloadable bundles and run `python3 verify_drc_zero.py --all` in **[open-pcb-routing-benchmark/verified_proofs](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/tree/main/verified_proofs)**.
+Browse all 12 boards with Copper/3D toggles at **[calligraphyeda.com/benchmarks](https://calligraphyeda.com/benchmarks)** or clone and run `python3 verify_drc_zero.py --all` in **[open-pcb-routing-benchmark](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark)**.
 
 ---
 
@@ -140,11 +160,12 @@ Every example below is routed in crisp `45-degree` octilinear copper and verifie
 
 ---
 
-## Visual Proof: `55 / 55` Verified Open-Source Benchmark Sweep (`20 / 20` `PCBench Tier T` + `13 / 13` `Tier D` + `22 / 22` Multi-ECAD at `100.0%` Completion & `0` Native KiCad 9 DRC)
+## Reference Benchmark Archive (`open-pcb-routing-benchmark`)
 
-![20/20 PCBench Tier T & 55/55 Total 0-DRC Benchmark Sweep](assets/tier_t_20_of_20_0drc_sweep_card.png)
+![20/20 PCBench Tier T Reference Suite](assets/tier_t_20_of_20_0drc_sweep_card.png)
 
-> **Full 20-Board `PCBench Tier T` & 13-Board `Tier D` Scoreboard:** [github.com/calligraphysystems/open-pcb-routing-benchmark](https://github.com/calligraphysystems/open-pcb-routing-benchmark)
+> **12-Board Interactive Proof Wall:** [calligraphyeda.com/benchmarks](https://calligraphyeda.com/benchmarks) | **GitHub Repo:** [github.com/calligraphysystems-admin/open-pcb-routing-benchmark](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark)
+> **Current Verified Closure Scope:** `5/6` on real-world 4L `Easyduino`, `19/20` (`20/20` baseline) on `PCBench Tier T`, `3/15` on extreme `Tier D` torture fixtures.
 
 | Benchmark Board | 350-DPI Routed Copper Proof (`0` DRC) | 3D Raytraced Assembly Render |
 | :--- | :---: | :---: |
