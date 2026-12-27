@@ -15,7 +15,7 @@ Local Offline Capabilities (Executed 100% Locally in Python):
    and differential-pair characteristic impedance ($Z_0$, $Z_{diff}$) & IPC-2152 DC current capacity solver.
 4. `audit_pcb_dfm_rules`: Local Design-for-Manufacturing (DFM) auditor checking `.kicad_pcb` and `.dsn`
    track widths, clearances, via drills, and annular rings against standard 2-layer and 4-layer fab rules.
-5. `calligraphy_list_gallery_boards`: Local benchmark catalog of 13 verified open-source reference PCBs.
+5. `calligraphy_list_gallery_boards`: Local benchmark catalog of 25 verified open-source reference PCBs.
 
 Optional Cloud Synthesis Co-Processor Tools:
 - `calligraphy_preflight_audit`, `calligraphy_compile_board`, `calligraphy_get_job_status`,
@@ -45,7 +45,7 @@ TEXT_CAD_EXTENSIONS = {".kicad_pcb", ".dsn", ".ato", ".tsx", ".ts", ".xml", ".se
 LOCAL_GALLERY_BOARDS: List[Dict[str, Any]] = [
     {"id": "karabas_nano", "name": "Karabas-Nano Z80 Computer", "layers": 2, "pads": 738, "connections": 928, "completion_pct": 100.0, "kicad_drc_errors": 0},
     {"id": "decelerator4030", "name": "Decelerator 68030 Accelerator (45° LQFP-100)", "layers": 4, "pads": 908, "connections": 487, "completion_pct": 100.0, "kicad_drc_errors": 0},
-    {"id": "teensy_test_layout", "name": "Teensy MCU Breakout Reference", "layers": 2, "pads": 2619, "connections": 412, "completion_pct": 100.0, "kicad_drc_errors": 0},
+    {"id": "openhardware_exg_shield_4l", "name": "OpenHardwareExG Shield (CERN OHL v1.2)", "layers": 4, "pads": 548, "tracks": 1553, "vias": 327, "completion_pct": 100.0, "kicad_drc_errors": 0},
     {"id": "aleste_520ex", "name": "Aleste-520EX Retro Motherboard", "layers": 2, "pads": 1648, "connections": 1204, "completion_pct": 100.0, "kicad_drc_errors": 0},
     {"id": "oskirby_logicbone", "name": "LogicBone ECP5 FPGA DDR3 Board", "layers": 8, "pads": 1420, "connections": 1180, "completion_pct": 100.0, "kicad_drc_errors": 0},
     {"id": "zynq_ddr3_4l", "name": "Zynq-7000 DDR3 4-Layer Carrier", "layers": 4, "pads": 1150, "connections": 890, "completion_pct": 100.0, "kicad_drc_errors": 0},

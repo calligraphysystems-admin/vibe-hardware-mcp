@@ -5,7 +5,34 @@
 [![calligraphysystems-admin/vibe-hardware-mcp MCP server](https://glama.ai/mcp/servers/calligraphysystems-admin/vibe-hardware-mcp/badges/score.svg)](https://glama.ai/mcp/servers/calligraphysystems-admin/vibe-hardware-mcp)
 [![Proof Wall](https://img.shields.io/badge/Proof_Wall-25_Verified_(14x_4L_%2B_11x_2L)-10b981)](https://calligraphyeda.com/benchmarks)
 
-> **Remote Streamable HTTP MCP server (`18` public / `19` auth-gated tools) for KiCad 8/9/10 PCB inspection, impedance & IPC-2152 sizing, custom `.kicad_dru` checks, and `2L/4L` routing verified post-zone-fill to `0` opens and `0` native KiCad copper DRC errors.** No API key required for discovery, read-only audits, or pre-flight quotes.
+## Drop Your Placed KiCad Board. Get Back Routed Copper That Passes Native KiCad DRC - Or Pay $0.
+
+Your coding agent handled the schematic, BOM, and placement. Now you are staring at a ratsnest in KiCad that no LLM should draw by hand.
+
+Keep `Claude Code`, `Cursor`, `OpenAI Codex`, or `Antigravity` on design work. Hand copper routing to this MCP server (`https://calligraphyeda.com/api/v1/mcp`, **`18` public / `19` auth-gated tools**) or the browser uploader at **[calligraphyeda.com](https://calligraphyeda.com)**. Every board returns clean 45-degree copper checked with a fresh KiCad zone refill (`B`) and native `kicad-cli pcb drc --severity-all`.
+
+### How It Works in 3 Steps
+
+1. **Send your KiCad project.** Upload a `.kicad_pcb` or project `.zip` (with `.kicad_pro` / `.kicad_dru` kept verbatim) from your agent via MCP, the [KiCad Plugin](https://calligraphyeda.com/kicad-plugin), or **[calligraphyeda.com](https://calligraphyeda.com)**. No account or password required.
+2. **Wait 15 to 60 minutes while it routes and checks DRC.** Footprints stay pinned to `0.00000 mm` drift on placed boards, zones refill cleanly, and native KiCad DRC checks every net.
+3. **Inspect the proof, then pay only if it is clean.** Use `OPENHW` (`$0`, no wallet or card) for 2-layer open-hardware boards up to 250 pads, or pay by Stripe card, Apple Pay, or Base USDC (`$3` / `$9` / `$29` copper, `$49` / `$149` turnkey fab). If a board does not close to `0` opens and `0` copper DRC, you pay **`$0`**.
+
+### Download & Check Real Routed Boards in KiCad First
+
+Do not trust screenshots. Open any of these routed open-hardware boards in KiCad 8, 9, or 10, press `Ctrl+B` then `B` to refill zones, and run DRC yourself (`0` opens, `0` copper errors):
+
+- [`trouting_2l_poured.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/trouting_2l_poured.zip) - 2-layer poured GND, 135 pads
+- [`4l_split_plane_471pad.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/4l_split_plane_471pad.zip) - 4-layer split planes, 471 pads
+- [`openhardware_exg_shield_4l.zip`](https://github.com/calligraphysystems-admin/open-pcb-routing-benchmark/raw/main/verified_proofs/openhardware_exg_shield_4l.zip) - 4-layer mixed-signal shield (`CERN OHL v1.2`)
+
+Browse all **25 verified Proof Wall boards (`14x 4L + 11x 2L`, `9` poured planes, `5/6` public Easyduino)** at [calligraphyeda.com/benchmarks](https://calligraphyeda.com/benchmarks).
+
+### Honest Scope & Three Common Questions
+
+- **Supported today:** 2-layer through-via boards (`<= 600` pads) and 4-layer split-plane / QFN boards (`<= 600` pads). Boards over 4 layers or 600 pads are in the Phase 2 early-access queue at `calligraphysystems.com`. Curved-arc traces are not included. Pre-route and lock discrete chip-down RF front-ends before running.
+- **Does it still pass after pressing `B` in KiCad?** Yes - we run KiCad's own zone filler and `kicad-cli pcb drc --severity-all` before releasing any result.
+- **Will it move my parts or drop my rules?** No - placed footprints stay at `0.00000 mm` drift, `.kicad_pro` / `.kicad_dru` bind verbatim inside `.zip` uploads, and a revert backup is included.
+- **What happens to private board files?** No account, no training on customer boards, and automatic deletion after download (or within 24 hours) with a cryptographic deletion receipt.
 
 ---
 
