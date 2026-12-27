@@ -9,11 +9,11 @@
 
 Your coding agent handled the schematic, BOM, and placement. Now you are staring at a ratsnest in KiCad that no LLM should draw by hand.
 
-Keep `Claude Code`, `Cursor`, `OpenAI Codex`, or `Antigravity` on design work. Hand copper routing to this MCP server (`https://calligraphyeda.com/api/v1/mcp`, **`18` public / `19` auth-gated tools**) or the browser uploader at **[calligraphyeda.com](https://calligraphyeda.com)**. Every board returns clean 45-degree copper checked with a fresh KiCad zone refill (`B`) and native `kicad-cli pcb drc --severity-all`.
+Keep `Claude Code`, `Cursor`, `OpenAI Codex`, or `Antigravity` on design work. Hand copper routing to this MCP server (`https://calligraphyeda.com/api/v1/mcp`, **`18` public / `19` auth-gated tools**) or the browser uploader at **[calligraphyeda.com/route](https://calligraphyeda.com/route)**. Every board returns clean 45-degree copper checked with a fresh KiCad zone refill (`B`) and native `kicad-cli pcb drc --severity-all`.
 
 ### How It Works in 3 Steps
 
-1. **Send your KiCad project.** Upload a `.kicad_pcb` or project `.zip` (with `.kicad_pro` / `.kicad_dru` kept verbatim) from your agent via MCP, the [KiCad Plugin](https://calligraphyeda.com/kicad-plugin), or **[calligraphyeda.com](https://calligraphyeda.com)**. No account or password required.
+1. **Send your KiCad project.** Upload a `.kicad_pcb` or project `.zip` (with `.kicad_pro` / `.kicad_dru` kept verbatim) from your agent via MCP, the [KiCad Plugin](https://calligraphyeda.com/kicad-plugin), or **[calligraphyeda.com/route](https://calligraphyeda.com/route)**. No account or password required.
 2. **Wait 15 to 60 minutes while it routes and checks DRC.** Footprints stay pinned to `0.00000 mm` drift on placed boards, zones refill cleanly, and native KiCad DRC checks every net.
 3. **Inspect the proof, then pay only if it is clean.** Use `OPENHW` (`$0`, no wallet or card) for 2-layer open-hardware boards up to 250 pads, or pay by Stripe card, Apple Pay, or Base USDC (`$3` / `$9` / `$29` copper, `$49` / `$149` turnkey fab). If a board does not close to `0` opens and `0` copper DRC, you pay **`$0`**.
 
