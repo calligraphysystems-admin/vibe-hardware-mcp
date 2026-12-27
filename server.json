@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.calligraphysystems/vibe-hardware-mcp",
-  "title": "Calligraphy EDA \u2014 Deterministic 0-DRC Copper Co-Processor MCP Server",
-  "description": "Deterministic 0-DRC PCB Routing Co-Processor ($3 2L / $9 4L / $0 OPENHW) & KiCad 8/9/10 MCP Server for Astra, Claude & Cursor (calligraphyeda.com).",
-  "version": "1.4.0",
+  "title": "Calligraphy EDA - 0-DRC KiCad 8/9/10 Copper Co-Processor MCP Server",
+  "description": "Remote Streamable HTTP MCP server (18 public / 19 auth-gated tools) for KiCad 8/9/10 PCB parsing, impedance & IPC-2152 sizing, custom .kicad_dru checks, and 2L/4L 0-DRC routing (25 verified OSS proof boards, $0 OPENHW).",
+  "version": "1.5.0",
   "websiteUrl": "https://calligraphyeda.com",
   "repository": {
     "url": "https://github.com/calligraphysystems/vibe-hardware-mcp",
@@ -28,7 +28,7 @@
     {
       "name": "analyze_kicad_pcb",
       "title": "Analyze KiCad PCB Layout",
-      "description": "Parse a KiCad .kicad_pcb S-expression locally to extract copper layers, board outline dimensions (mm), component/pad counts, fine-pitch density, netlist summary, and routed track/via statistics.",
+      "description": "Parse a KiCad .kicad_pcb S-expression to extract copper layers, outline dimensions (mm), component/pad counts, fine-pitch density, netlist summary, and track/via statistics.",
       "annotations": {
         "title": "Analyze KiCad PCB Layout",
         "readOnlyHint": true,
@@ -39,10 +39,10 @@
     },
     {
       "name": "analyze_specctra_dsn",
-      "title": "Analyze Specctra DSN Autorouter File",
-      "description": "Parse a Specctra .dsn autorouter file locally to extract units, resolution, signal/power layers, boundary dimensions, component pin count, net connectivity, and design rule clearances/widths.",
+      "title": "Analyze Specctra DSN File",
+      "description": "Parse a Specctra .dsn file to extract units, resolution, signal/power layers, boundary dimensions, pin counts, connectivity, and design-rule clearances.",
       "annotations": {
-        "title": "Analyze Specctra DSN Autorouter File",
+        "title": "Analyze Specctra DSN File",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -52,7 +52,7 @@
     {
       "name": "calculate_pcb_trace_impedance",
       "title": "Calculate PCB Trace Impedance & IPC-2152 Current",
-      "description": "Closed-form IPC-2141A microstrip & stripline characteristic impedance (Z0), edge-coupled differential pair impedance (Zdiff), propagation delay (ps/mm), and IPC-2152 DC current capacity / temperature-rise calculator.",
+      "description": "Closed-form IPC-2141A microstrip and stripline characteristic impedance (Z0), edge-coupled differential pair impedance (Zdiff), propagation delay (ps/mm), and IPC-2152 DC current/temperature-rise sizing.",
       "annotations": {
         "title": "Calculate PCB Trace Impedance & IPC-2152 Current",
         "readOnlyHint": true,
@@ -64,7 +64,7 @@
     {
       "name": "audit_pcb_dfm_rules",
       "title": "Audit PCB DFM Fabrication Rules",
-      "description": "Audit .kicad_pcb and .dsn trace widths, clearances, via drill diameters, and annular rings against standard_2l, standard_4l, and fine_hdi fabrication rules (JLCPCB / PCBWay).",
+      "description": "Audit .kicad_pcb and .dsn trace widths, clearances, via drill diameters, and annular rings against standard_2l, standard_4l, and fine_hdi fabrication rules.",
       "annotations": {
         "title": "Audit PCB DFM Fabrication Rules",
         "readOnlyHint": true,
@@ -75,10 +75,10 @@
     },
     {
       "name": "audit_pre_route_rf_and_fab_stackup",
-      "title": "Audit Pre-Route Vendor Stackup, 50-Ohm RF & VIPPO Rules",
-      "description": "Run the 4-Stage Pre-Route Vendor Stackup, 50-Ohm Microstrip vs. Coplanar Waveguide (CPWG) Impedance, 3*H1 Coplanar Ground-Pour Encroachment, Inner Reference-Plane Return Corridor, and Via-in-Paste (VIPPO) manufacturing gate before routing begins.",
+      "title": "Audit Pre-Route Stackup, 50-Ohm RF & VIPPO Rules",
+      "description": "Pre-route vendor stackup, 50-Ohm microstrip vs. CPWG impedance, coplanar ground-pour spacing, inner reference-plane continuity, and via-in-paste manufacturing checks.",
       "annotations": {
-        "title": "Audit Pre-Route Vendor Stackup, 50-Ohm RF & VIPPO Rules",
+        "title": "Audit Pre-Route Stackup, 50-Ohm RF & VIPPO Rules",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -87,10 +87,10 @@
     },
     {
       "name": "calligraphy_list_gallery_boards",
-      "title": "List Verified 0-DRC Benchmark Gallery Boards",
-      "description": "List the verified open-source reference PCB catalog and 55/55 benchmark suite (100.0% routed completion, 0 native KiCad 9 copper DRC violations).",
+      "title": "List 25 Verified 0-DRC Proof Wall Boards",
+      "description": "List the 25 downloadable open-source Proof Wall reference PCBs (14x 4L, 11x 2L, 9 poured planes, 5/6 public Easyduino) verified post-zone-fill to 0 opens and 0 native KiCad copper DRC errors.",
       "annotations": {
-        "title": "List Verified 0-DRC Benchmark Gallery Boards",
+        "title": "List 25 Verified 0-DRC Proof Wall Boards",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -99,10 +99,10 @@
     },
     {
       "name": "calligraphy_preflight_audit",
-      "title": "Run Pre-Flight CAD Doctor & Instant Tier Quote",
-      "description": "Run a free ($0) pre-flight CAD doctor, layer/pad/fine-pitch audit, and instant tier quote on a .kicad_pcb, .dsn, .PcbDoc, .ato, .tsx, or .zip board payload.",
+      "title": "Run Pre-Flight CAD Doctor & Tier Quote",
+      "description": "Run a free ($0) pre-flight CAD check, layer/pad/fine-pitch audit, and instant tier quote on a .kicad_pcb, .dsn, .zip (preserving .kicad_pro/.kicad_dru verbatim), or built-in sample.",
       "annotations": {
-        "title": "Run Pre-Flight CAD Doctor & Instant Tier Quote",
+        "title": "Run Pre-Flight CAD Doctor & Tier Quote",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -111,10 +111,22 @@
     },
     {
       "name": "calligraphy_compile_board",
-      "title": "Compile & Route PCB in Cloud Enclave",
-      "description": "Submit a PCB layout or hardware archive for autonomous multi-layer 3D routing, 45-degree octilinear copper & teardrop reinforcement, and 350-DPI visual proof verification.",
+      "title": "Route & Verify PCB in Isolated Cloud Workspace",
+      "description": "Submit a 2L/4L KiCad 8/9/10 board or project .zip (up to 600 pads) for 45-degree octilinear routing, fresh zone refill, and post-fill native KiCad DRC verification ($0 charged if unclosed).",
       "annotations": {
-        "title": "Compile & Route PCB in Cloud Enclave",
+        "title": "Route & Verify PCB in Isolated Cloud Workspace",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "calligraphy_apply_promo",
+      "title": "Apply Promo or OPENHW Grant Code",
+      "description": "Apply a grant or promo code (e.g., OPENHW for qualifying open-source 2L boards <= 250 pads) to a completed job. Requires per-job Authorization Bearer download_token over remote HTTP.",
+      "annotations": {
+        "title": "Apply Promo or OPENHW Grant Code",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -123,10 +135,10 @@
     },
     {
       "name": "calligraphy_get_job_status",
-      "title": "Get PCB Synthesis Job Status",
-      "description": "Poll live synthesis progress, routing completion percentage, native KiCad DRC verification count, and 350-DPI proof tile readiness for a job.",
+      "title": "Get PCB Job Status",
+      "description": "Poll job progress, routing completion status, native KiCad post-zone-fill DRC count, and proof asset readiness.",
       "annotations": {
-        "title": "Get PCB Synthesis Job Status",
+        "title": "Get PCB Job Status",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -136,7 +148,7 @@
     {
       "name": "calligraphy_verify_stablecoin_payment",
       "title": "Verify On-Chain Stablecoin Payment",
-      "description": "Verify on-chain USDC/USDT settlement (Base L2 / Ethereum) to unlock a completed turnkey manufacturing bundle.",
+      "description": "Verify on-chain USDC/USDT settlement (Base L2 / Ethereum / Arbitrum / Polygon) to unlock a completed fabrication bundle.",
       "annotations": {
         "title": "Verify On-Chain Stablecoin Payment",
         "readOnlyHint": false,
@@ -147,10 +159,10 @@
     },
     {
       "name": "calligraphy_download_fab_bundle",
-      "title": "Download Unlocked Turnkey Fabrication Bundle",
-      "description": "Download the unlocked turnkey fabrication .zip bundle (routed .kicad_pcb, RS-274X Gerbers, Excellon drills, IPC-D-356 netlist, JLCPCB BOM/CPL, and 3D WebGL viewer).",
+      "title": "Download Unlocked Fabrication Bundle",
+      "description": "Download the unlocked .zip bundle (routed .kicad_pcb, companion .kicad_pro/.kicad_dru, Gerbers, Excellon drills, IPC-D-356A, BOM/CPL, and viewer). Requires per-job Bearer download_token over remote HTTP.",
       "annotations": {
-        "title": "Download Unlocked Turnkey Fabrication Bundle",
+        "title": "Download Unlocked Fabrication Bundle",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -159,10 +171,10 @@
     },
     {
       "name": "calligraphy_lookup_b2b_invoice",
-      "title": "Look Up B2B Tax Invoice & Custody Certificate",
-      "description": "Retrieve the printable B2B tax invoice and cryptographic chain-of-custody verification certificate for a job.",
+      "title": "Look Up B2B Tax Invoice & Custody Receipt",
+      "description": "Retrieve the printable B2B invoice and chain-of-custody verification receipt for a job (pass customer_email explicitly).",
       "annotations": {
-        "title": "Look Up B2B Tax Invoice & Custody Certificate",
+        "title": "Look Up B2B Tax Invoice & Custody Receipt",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -171,10 +183,10 @@
     },
     {
       "name": "calligraphy_create_coinbase_checkout",
-      "title": "Create Coinbase Base L2 USDC Checkout Session",
-      "description": "Generate a Coinbase Onramp / Base L2 USDC checkout session for a completed synthesis job.",
+      "title": "Create Base L2 USDC Checkout Session",
+      "description": "Generate a Coinbase Onramp / Base L2 USDC checkout session for a completed job.",
       "annotations": {
-        "title": "Create Coinbase Base L2 USDC Checkout Session",
+        "title": "Create Base L2 USDC Checkout Session",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -183,10 +195,10 @@
     },
     {
       "name": "calligraphy_route_pcb",
-      "title": "Synthesize & Route Multi-Layer PCB",
-      "description": "Alias for calligraphy_compile_board to trigger autonomous multi-layer 3D PCB routing.",
+      "title": "Route Multi-Layer KiCad PCB",
+      "description": "Alias for calligraphy_compile_board to run 2L/4L through-via KiCad 8/9/10 routing verified post-zone-fill to 0 opens and 0 native KiCad copper DRC errors.",
       "annotations": {
-        "title": "Synthesize & Route Multi-Layer PCB",
+        "title": "Route Multi-Layer KiCad PCB",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -195,23 +207,59 @@
     },
     {
       "name": "calligraphy_request_ip_whitelist",
-      "title": "Request Enterprise IP Whitelist Quota",
-      "description": "Submit an enterprise IP whitelist request for high-volume autonomous CI/CD hardware synthesis pipelines.",
+      "title": "Request CI/CD IP Whitelist Quota",
+      "description": "Request expanded daily job quotas (10-100/day) for CI/CD hardware pipelines behind shared NAT.",
       "annotations": {
-        "title": "Request Enterprise IP Whitelist Quota",
+        "title": "Request CI/CD IP Whitelist Quota",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "calligraphy_get_crypto_payment_intent",
+      "title": "Get Crypto Payment Intent",
+      "description": "Retrieve the current Base USDC / x402 payment intent parameters for a completed job.",
+      "annotations": {
+        "title": "Get Crypto Payment Intent",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "calligraphy_verify_crypto_payment",
+      "title": "Verify Crypto Payment Transaction",
+      "description": "Verify a Base USDC / x402 transaction hash for a completed job to unlock bundle download.",
+      "annotations": {
+        "title": "Verify Crypto Payment Transaction",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "calligraphy_purge_job_vault",
+      "title": "Purge Job Workspace Immediately (Auth-Gated)",
+      "description": "Auth-gated tool (revealed when Authorization/X-API-Key header is sent) that immediately erases all job files and returns a SHA-256 deletion receipt.",
+      "annotations": {
+        "title": "Purge Job Workspace Immediately (Auth-Gated)",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
         "openWorldHint": true
       }
     }
   ],
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/calligraphysystems/vibe-hardware-mcp/main/assets/karabas_nano_2layer_738pads_0drc_3d.png",
+      "src": "https://raw.githubusercontent.com/calligraphysystems-admin/open-pcb-routing-benchmark/main/verified_proofs/4l_split_plane_471pad/4l_split_plane_471pad_3d.png",
       "mimeType": "image/png",
       "sizes": [
-        "512x512"
+        "1920x1080"
       ]
     }
   ]
