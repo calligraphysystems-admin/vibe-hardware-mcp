@@ -118,11 +118,19 @@ class VibeHardwareMCPTests(unittest.TestCase):
                 self.assertEqual(val, expected_val, f"{name}.{hint_key} mismatch")
 
         server_json = json.loads((REPO_ROOT / "server.json").read_text(encoding="utf-8"))
-        self.assertEqual(server_json["version"], "1.3.0")
-        self.assertEqual(len(server_json["tools"]), 15)
+        self.assertEqual(server_json["version"], "1.5.0")
+        self.assertEqual(len(server_json["tools"]), 19)
+        server_by_name = {st["name"]: st for st in server_json["tools"]}
+        for name in EXPECTED_15_TOOLS:
+            self.assertIn(name, server_by_name, f"{name} missing from server.json")
         for st in server_json["tools"]:
             s_ann = st.get("annotations") or {}
-            self.assertFalse(s_ann.get("destructiveHint"))
+            expected_destructive = st["name"] == "calligraphy_purge_job_vault"
+            self.assertEqual(
+                s_ann.get("destructiveHint"),
+                expected_destructive,
+                f"{st['name']}.destructiveHint mismatch",
+            )
             for k in ("readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"):
                 self.assertIsInstance(s_ann.get(k), bool)
 
