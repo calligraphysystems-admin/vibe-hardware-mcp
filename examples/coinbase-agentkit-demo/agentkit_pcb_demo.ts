@@ -4,7 +4,7 @@
  * Connects an AgentKit wallet to Calligraphy EDA's HTTP 402 (x402 v2, Base Mainnet USDC)
  * endpoints:
  *   - $0.50 USDC: POST /api/v1/x402/impedance  (2D coated-copper impedance & fab-corner screen)
- *   - $29.00 USDC: POST /api/v1/x402/route?tier=agent_micro (2L through-via <=60 pads, 0 DRC)
+ *   - $3.00 USDC: POST /api/v1/x402/route?tier=agent_micro (headless x402 API, 2L through-via <=60 pads, 0 DRC)
  *
  * Safe dry-run (reads live /.well-known/x402.json + PAYMENT-REQUIRED header, spends $0):
  *   npx tsx agentkit_pcb_demo.ts --probe-only

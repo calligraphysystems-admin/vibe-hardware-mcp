@@ -49,7 +49,7 @@ SAMPLE_SPECCTRA_DSN = """(pcb "sensor_node.dsn"
 )
 """
 
-EXPECTED_15_TOOLS = {
+EXPECTED_18_PUBLIC_TOOLS = {
     "analyze_kicad_pcb": (True, False, True, False),
     "analyze_specctra_dsn": (True, False, True, False),
     "calculate_pcb_trace_impedance": (True, False, True, False),
@@ -58,6 +58,7 @@ EXPECTED_15_TOOLS = {
     "calligraphy_list_gallery_boards": (True, False, True, True),
     "calligraphy_preflight_audit": (True, False, True, True),
     "calligraphy_compile_board": (False, False, False, True),
+    "calligraphy_apply_promo": (False, False, True, True),
     "calligraphy_get_job_status": (True, False, True, True),
     "calligraphy_verify_stablecoin_payment": (False, False, True, True),
     "calligraphy_download_fab_bundle": (True, False, True, True),
@@ -65,6 +66,8 @@ EXPECTED_15_TOOLS = {
     "calligraphy_create_coinbase_checkout": (False, False, False, True),
     "calligraphy_route_pcb": (False, False, False, True),
     "calligraphy_request_ip_whitelist": (False, False, False, True),
+    "calligraphy_get_crypto_payment_intent": (True, False, True, True),
+    "calligraphy_verify_crypto_payment": (False, False, True, True),
 }
 
 
@@ -96,15 +99,16 @@ def _mock_remote_response(payload: Dict[str, Any]):
 
 
 class VibeHardwareMCPTests(unittest.TestCase):
-    def test_00_all_15_tools_declare_four_boolean_hints_and_server_json_parity(self) -> None:
-        resp = mcp_mod.handle_jsonrpc_message({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    def test_00_all_18_public_19_auth_tools_declare_four_boolean_hints_and_server_json_parity(self) -> None:
+        with patch.dict("os.environ", {"CALLIGRAPHY_API_KEY": "", "CALLIGRAPHY_BEARER_TOKEN": ""}, clear=False):
+            resp = mcp_mod.handle_jsonrpc_message({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         self.assertIsNotNone(resp)
         tools = resp["result"]["tools"]
-        self.assertEqual(len(tools), 15)
+        self.assertEqual(len(tools), 18)
         by_name = {t["name"]: t for t in tools}
-        self.assertEqual(set(by_name.keys()), set(EXPECTED_15_TOOLS.keys()))
+        self.assertEqual(set(by_name.keys()), set(EXPECTED_18_PUBLIC_TOOLS.keys()))
 
-        for name, (ro, destr, idemp, open_w) in EXPECTED_15_TOOLS.items():
+        for name, (ro, destr, idemp, open_w) in EXPECTED_18_PUBLIC_TOOLS.items():
             ann = by_name[name].get("annotations") or {}
             self.assertTrue(str(ann.get("title") or "").strip(), f"{name} missing title")
             for hint_key, expected_val in (
@@ -116,12 +120,20 @@ class VibeHardwareMCPTests(unittest.TestCase):
                 val = ann.get(hint_key)
                 self.assertIsInstance(val, bool, f"{name}.{hint_key} must be bool")
                 self.assertEqual(val, expected_val, f"{name}.{hint_key} mismatch")
+            props = (by_name[name].get("inputSchema") or {}).get("properties") or {}
+            self.assertNotIn("rush_delivery", props, f"{name} must not expose retired rush_delivery")
+
+        with patch.dict("os.environ", {"CALLIGRAPHY_API_KEY": "test_key"}, clear=False):
+            auth_resp = mcp_mod.handle_jsonrpc_message({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+        auth_tools = auth_resp["result"]["tools"]
+        self.assertEqual(len(auth_tools), 19)
+        self.assertIn("calligraphy_purge_job_vault", {t["name"] for t in auth_tools})
 
         server_json = json.loads((REPO_ROOT / "server.json").read_text(encoding="utf-8"))
         self.assertEqual(server_json["version"], "1.5.0")
         self.assertEqual(len(server_json["tools"]), 19)
         server_by_name = {st["name"]: st for st in server_json["tools"]}
-        for name in EXPECTED_15_TOOLS:
+        for name in EXPECTED_18_PUBLIC_TOOLS:
             self.assertIn(name, server_by_name, f"{name} missing from server.json")
         for st in server_json["tools"]:
             s_ann = st.get("annotations") or {}

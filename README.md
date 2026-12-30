@@ -15,7 +15,7 @@ Keep `Claude Code`, `Cursor`, `OpenAI Codex`, or `Antigravity` on design work. H
 
 1. **Send your KiCad project.** Upload a `.kicad_pcb` or project `.zip` (with `.kicad_pro` / `.kicad_dru` kept verbatim) from your agent via MCP, the [KiCad Plugin](https://calligraphyeda.com/kicad-plugin), or **[calligraphyeda.com/route](https://calligraphyeda.com/route)**. No account or password required.
 2. **Wait 15 to 60 minutes while it routes and checks DRC.** Footprints stay pinned to `0.00000 mm` drift on placed boards, zones refill cleanly, and native KiCad DRC checks every net.
-3. **Inspect the proof, then pay only if it is clean.** Use `OPENHW` (`$0`, no wallet or card) for 2-layer open-hardware boards up to 250 pads, or pay by Stripe card, Apple Pay, or Base USDC (`$3` / `$9` / `$29` copper, `$49` / `$149` turnkey fab). If a board does not close to `0` opens and `0` copper DRC, you pay **`$0`**.
+3. **Inspect the proof, then pay only if it is clean.** Use `OPENHW` (`$0`, `2L <= 250p`, public OSI repo link required) or pay by Stripe card, Apple Pay, Corporate P-Card, or USDC (`$19-$49` self-serve copper `2L-4L <= 600p`, `$149-$295` 4L turnkey, `$495-$1,495` pre-flight-qualified 6L-8L auto `<= 1,300p`, `$1,495+` Concierge). If a board does not close to `0` opens and `0` copper DRC, you pay **`$0`**.
 
 ### Download & Check Real Routed Boards in KiCad First
 
@@ -185,7 +185,8 @@ Don't trust screenshots - download any of the **`25` verified `.zip` bundles** (
 ## Honest Scope, Pricing & Companion Repos
 
 - **Supported today:** KiCad `8/9/10` (`2L/4L` through-via `<= 600` pads), verbatim `.kicad_pro`/`.kicad_dru`, `0.00000 mm` placement drift on placed boards, `45-degree` octilinear copper (`0` copper arcs). `6L+` HDI is in Phase 2 waitlist. Pre-route and lock discrete chip-down RF front-ends, high-speed DDR buses, and mains creepage nets in KiCad before running.
-- **Pricing (`$0` charged if a board fails `0/0` post-zone-fill DRC):** **`$0` `OPENHW`** (`2L <= 250p` OSS) | **`$3`** (`2L <= 250p`) | **`$9`** (`4L <= 300p` or dense `2L <= 600p`) | **`$29`** (`4L 301-600p` + 3D nodal IR-drop) | **`$49 / $149`** Turnkey Fab (`2L/4L` Gerbers/BOM/CPL + 30-day ECO). Stripe Card / Apple Pay / Corporate P-Card & Base USDC (`x402`).
+- **Pricing (`$0` charged if a board fails `0/0` post-zone-fill DRC):** **`$0` `OPENHW`** (`2L <= 250p`, public OSI repo link required) | **`$19-$49`** self-serve copper (`2L-4L <= 600p`; flat `+$29` 30d ECO) | **`$149-$295`** 4L turnkey (full fab bundle + 30d ECO; standalone flat `+$59`) | **`$495-$1,495`** pre-flight-qualified 6L-8L auto (`<= 1,300p`; flat `+$149` ECO) | **`$1,495+`** Concierge (out-of-envelope dense/fine-pitch) | **`10L-16L`** Scoped Directly. Stripe Card / Apple Pay / Corporate P-Card & Base USDC.
+- **Headless MCP / `x402` Micro-Route (API-only):** Autonomous wallets hitting `POST /api/v1/x402/route?tier=agent_micro` settle `$3.00` Base USDC directly via HTTP 402.
 - **Companion Repos:** [`calligraphy-kicad-plugin`](https://github.com/calligraphysystems/calligraphy-kicad-plugin) (MIT `v1.3.0`, `kipy` IPC + SWIG) | [`rigol-ds1202-mcp`](https://github.com/calligraphysystems/rigol-ds1202-mcp) (MIT).
 
 See [`examples/coinbase-agentkit-demo/`](./examples/coinbase-agentkit-demo/README.md) for turnkey **Coinbase AgentKit (`x402ActionProvider`)** examples.

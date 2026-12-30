@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-vibe-hardware-mcp — Local KiCad / Specctra DSN PCB Analysis, DFM Audit, Impedance Calculator & Cloud Routing MCP Server
+vibe-hardware-mcp - Local KiCad / Specctra DSN PCB Analysis, DFM Audit, Impedance Calculator & Cloud Routing MCP Server
 =======================================================================================================================
 A standalone, zero-dependency Python 3 Model Context Protocol (MCP) server (`stdio` transport)
 for hardware engineers and AI coding agents (Claude Code, Cursor, Windsurf, Cline).
@@ -168,8 +168,7 @@ CLOUD_MCP_TOOLS_SCHEMA: List[Dict[str, Any]] = [
                 "filename": {"type": "string", "default": "board.kicad_pcb", "description": "CAD filename."},
                 "customer_email": {"type": "string", "default": "agent@customer.io", "description": "Engineer email."},
                 "requested_sku": {"type": "string", "enum": ["vibe_micro", "basic_2l", "intro_trial", "dfm_fix", "route_3d", "premium_hs", "turnkey_full"], "default": "route_3d", "description": "Tier SKU."},
-                "include_eco_pass": {"type": "boolean", "default": False, "description": "+50% 30-Day ECO Pass."},
-                "rush_delivery": {"type": "boolean", "default": False, "description": "+35% Rush Turnaround."},
+                "include_eco_pass": {"type": "boolean", "default": False, "description": "Optional flat-rate 30-day ECO Pass (+$29 self-serve 2L-4L / +$149 6L-8L)."},
                 "project_path": {"type": "string", "description": "Local path or sample ID."},
             },
             "required": [],
@@ -190,8 +189,7 @@ CLOUD_MCP_TOOLS_SCHEMA: List[Dict[str, Any]] = [
                 "filename": {"type": "string", "default": "board.kicad_pcb", "description": "CAD filename."},
                 "customer_email": {"type": "string", "default": "agent@customer.io", "description": "Engineer email."},
                 "requested_sku": {"type": "string", "enum": ["vibe_micro", "basic_2l", "intro_trial", "dfm_fix", "route_3d", "premium_hs", "turnkey_full"], "default": "route_3d", "description": "Tier SKU."},
-                "include_eco_pass": {"type": "boolean", "default": False, "description": "+50% 30-Day ECO Pass."},
-                "rush_delivery": {"type": "boolean", "default": False, "description": "+35% Rush Turnaround."},
+                "include_eco_pass": {"type": "boolean", "default": False, "description": "Optional flat-rate 30-day ECO Pass (+$29 self-serve 2L-4L / +$149 6L-8L)."},
                 "tos_accepted": {"type": "boolean", "default": True, "description": "Accept ToS."},
                 "no_itar_certified": {"type": "boolean", "default": True, "description": "Non-ITAR check."},
                 "export_control_certified": {"type": "boolean", "default": True, "description": "Export compliance."},
@@ -320,10 +318,79 @@ CLOUD_MCP_TOOLS_SCHEMA: List[Dict[str, Any]] = [
             "examples": [{"customer_email": "lead@robotics.io", "organization_name": "Acme", "reason": "Team CI/CD"}],
         },
     },
+    {
+        "name": "calligraphy_apply_promo",
+        "title": "Apply Open-Hardware Grant or Promo Code to Job",
+        "description": "Apply an open-hardware grant code ('OPENHW' $0 open-source hardware grant for 2-layer boards <=250 pads, public OSI repo link required) or eligible promotional code to an unpaid compiled job_id before checkout. Example: job_id='job_01', promo_code='OPENHW'.",
+        "annotations": {"title": "Apply Open-Hardware Grant or Promo Code to Job", "readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True},
+        "inputSchema": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "job_id": {"type": "string", "description": "Target compilation job identifier returned by calligraphy_compile_board."},
+                "promo_code": {"type": "string", "description": "Case-insensitive grant or promo code (e.g., OPENHW for $0 OSS 2L <=250 pads)."},
+                "customer_email": {"type": "string", "default": "builder@customer.io", "description": "Engineering email address associated with the job."},
+                "social_or_repo_url": {"type": "string", "default": "", "description": "Public HTTPS GitHub/GitLab OSI repository URL verifying OPENHW eligibility."},
+                "showcase_opt_in": {"type": "boolean", "default": True, "description": "Allow anonymized raster showcase preview for community gallery."},
+            },
+            "required": ["job_id", "promo_code"],
+            "examples": [{"job_id": "job_01", "promo_code": "OPENHW"}],
+        },
+    },
+    {
+        "name": "calligraphy_get_crypto_payment_intent",
+        "title": "Get Agentic Base USDC Payment Intent (HTTP 402 / x402)",
+        "description": "Retrieve the machine-readable HTTP 402 / x402 Base Mainnet (Chain ID 8453) USDC payment intent for an unpaid job_id for headless autonomous wallet settlement. Example: job_id='job_01'.",
+        "annotations": {"title": "Get Agentic Base USDC Payment Intent (HTTP 402 / x402)", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True},
+        "inputSchema": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "job_id": {"type": "string", "description": "Target compilation job identifier requiring Base USDC x402 settlement."},
+            },
+            "required": ["job_id"],
+            "examples": [{"job_id": "job_01"}],
+        },
+    },
+    {
+        "name": "calligraphy_verify_crypto_payment",
+        "title": "Verify Agentic Base USDC On-Chain Payment & Unlock Bundle",
+        "description": "Verify an autonomous x402 Base Mainnet (Chain ID 8453) USDC ERC-20 transfer tx_hash with anti-replay protection and unlock bundle downloads. Example: job_id='job_01'.",
+        "annotations": {"title": "Verify Agentic Base USDC On-Chain Payment & Unlock Bundle", "readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True},
+        "inputSchema": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "job_id": {"type": "string", "description": "Compilation job identifier being unlocked by Base USDC transfer."},
+                "tx_hash": {"type": "string", "description": "0x-prefixed 66-character Base Mainnet (8453) USDC ERC-20 transfer tx_hash."},
+            },
+            "required": ["job_id", "tx_hash"],
+            "examples": [{"job_id": "job_01", "tx_hash": "0x1111111111111111111111111111111111111111111111111111111111111111"}],
+        },
+    },
+]
+
+AUTH_GATED_MCP_TOOLS_SCHEMA: List[Dict[str, Any]] = [
+    {
+        "name": "calligraphy_purge_job_vault",
+        "title": "Purge Job Workspace Immediately (Auth-Gated)",
+        "description": "Auth-gated tool (revealed when CALLIGRAPHY_API_KEY / CALLIGRAPHY_BEARER_TOKEN is configured) that immediately erases all job files and returns a SHA-256 deletion receipt.",
+        "annotations": {"title": "Purge Job Workspace Immediately (Auth-Gated)", "readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": True},
+        "inputSchema": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "job_id": {"type": "string", "description": "Compilation job identifier to purge immediately."},
+            },
+            "required": ["job_id"],
+            "examples": [{"job_id": "job_01"}],
+        },
+    },
 ]
 
 
 MCP_TOOLS_SCHEMA: List[Dict[str, Any]] = LOCAL_MCP_TOOLS_SCHEMA + CLOUD_MCP_TOOLS_SCHEMA
+ALL_MCP_TOOLS_SCHEMA: List[Dict[str, Any]] = MCP_TOOLS_SCHEMA + AUTH_GATED_MCP_TOOLS_SCHEMA
 
 
 def _load_text_from_args(arguments: Dict[str, Any], text_key: str = "pcb_text") -> str:
@@ -595,7 +662,8 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
 
     if method == "tools/list":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": MCP_TOOLS_SCHEMA}}
+        has_auth = bool(os.environ.get("CALLIGRAPHY_API_KEY", "").strip() or os.environ.get("CALLIGRAPHY_BEARER_TOKEN", "").strip())
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": ALL_MCP_TOOLS_SCHEMA if has_auth else MCP_TOOLS_SCHEMA}}
 
     if method == "resources/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"resources": []}}
